@@ -28,7 +28,7 @@ program Microsoft Outlook.
 Summary:	Header files for libytnef library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libytnef
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for libytnef library.
@@ -40,7 +40,7 @@ Pliki nagłówkowe biblioteki libytnef.
 Summary:	Static libytnef library
 Summary(pl.UTF-8):	Statyczna biblioteka libytnef
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libytnef library.
@@ -54,7 +54,7 @@ Summary(pl.UTF-8):	Czytnik strumieni TNET autorstwa Yerase
 # it's a continuation of separate subproject (ytnef.spec) ended at version 2.7
 Epoch:		1
 Group:		Applications/File
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n ytnef
 Yerase's TNEF Stream Reader. Can take a TNEF Stream (winmail.dat)
@@ -101,12 +101,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc ChangeLog
-%attr(755,root,root) %{_libdir}/libytnef.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libytnef.so.0
+%{_libdir}/libytnef.so.*.*.*
+%ghost %{_libdir}/libytnef.so.0
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libytnef.so
+%{_libdir}/libytnef.so
 %{_includedir}/mapi.h
 %{_includedir}/mapidefs.h
 %{_includedir}/mapitags.h
